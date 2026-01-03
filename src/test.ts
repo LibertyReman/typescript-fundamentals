@@ -137,12 +137,24 @@ export const test = () => {
     //     return arg;
     // }
 
-    // ジェネリクス関数（汎用性の高い関数を作りたいときに使用）
-    // 引数や返り値の型を呼び出し時に指定できる関数
-    const foo = <T>(arg: T): T => {
-        return arg;
+    // // ジェネリクス関数（汎用性の高い関数を作りたいときに使用）
+    // // 引数や返り値の型を呼び出し時に指定できる関数
+    // const foo = <T>(arg: T): T => {
+    //     return arg;
+    // }
+    // // 呼び出し時に型を指定
+    // foo<string>("hello");
+
+    const fetchUserData = async () => {
+        const response = await fetch("https://jsonplaceholder.typicode.com/users/status", {
+            userId: 1,
+        });
+        // APIは期待する値が返ってくるとは限らない
+        return response.data.status; // true, false, null, undefinedの可能性あり
     }
-    // 呼び出し時に型を指定
-    foo<string>("hello");
+
+    // Null合体演算子（??）を使って、nullまたはundefinedの場合にデフォルト値falseを設定
+    const isActive:boolean = fetchUserData() ?? false;
+
 
 }
