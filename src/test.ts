@@ -145,16 +145,36 @@ export const test = () => {
     // // 呼び出し時に型を指定
     // foo<string>("hello");
 
+    // const fetchUserData = async () => {
+    //     const response = await fetch("https://jsonplaceholder.typicode.com/users/status", {
+    //         userId: 1,
+    //     });
+    //     // APIは期待する値が返ってくるとは限らない
+    //     return response.data.status; // true, false, null, undefinedの可能性あり
+    // }
+
+    // // Null合体演算子（??）を使って、nullまたはundefinedの場合にデフォルト値falseを設定
+    // const isActive:boolean = fetchUserData() ?? false;
+
     const fetchUserData = async () => {
-        const response = await fetch("https://jsonplaceholder.typicode.com/users/status", {
+        const response = await fetch("https://jsonplaceholder.typicode.com/users/info", {
             userId: 1,
         });
-        // APIは期待する値が返ってくるとは限らない
-        return response.data.status; // true, false, null, undefinedの可能性あり
+        return response.data;
     }
+    const userInfoData = fetchUserData();
+        // {
+        //     userId: 1;
+        //     name: "mike";
+        //     age: 25;
+        //     email: "";
+        //     family: {
+        //         father: "john", // familyプロパティが存在しない場合もある
+        //         mother: "mary",
+        //     }
+        // }
 
-    // Null合体演算子（??）を使って、nullまたはundefinedの場合にデフォルト値falseを設定
-    const isActive:boolean = fetchUserData() ?? false;
-
+    // オプショナルチェーン（?.）を使って、familyプロパティが存在しない場合でもエラーにならずにundefinedを返す
+    const fatherName = userInfoData?.family?.father; // "john"
 
 }
