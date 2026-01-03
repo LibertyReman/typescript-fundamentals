@@ -83,53 +83,66 @@ export const test = () => {
     //     isActive: true,
     // })
 
-    // クラスの定義
-    class User {
-        userId: number;
-        name: string;
-        age: number;
+    // // クラスの定義
+    // class User {
+    //     userId: number;
+    //     name: string;
+    //     age: number;
 
-        constructor(userId: number, name: string, age: number) {
-            this.userId = userId;
-            this.name = name;
-            this.age = age;
-        }
+    //     constructor(userId: number, name: string, age: number) {
+    //         this.userId = userId;
+    //         this.name = name;
+    //         this.age = age;
+    //     }
 
-        // publicメソッドは外部からもアクセス可能
-        // privateメソッドはクラス内でのみアクセス可能
-        // protectedメソッドはクラス内とサブクラスでアクセス可能
-        public getUserInfo(): string {
-            return `ID: ${this.userId}, Name: ${this.name}, Age: ${this.age}`;
-        }
+    //     // publicメソッドは外部からもアクセス可能
+    //     // privateメソッドはクラス内でのみアクセス可能
+    //     // protectedメソッドはクラス内とサブクラスでアクセス可能
+    //     public getUserInfo(): string {
+    //         return `ID: ${this.userId}, Name: ${this.name}, Age: ${this.age}`;
+    //     }
 
-        // staticメソッドはインスタンス化しなくてもクラスから直接呼び出せる
-        // voidはreturnしないことを示す
-        static sayHelloWorld(): void {
-            console.log("Hello, World!");
-            // return
-        }
+    //     // staticメソッドはインスタンス化しなくてもクラスから直接呼び出せる
+    //     // voidはreturnしないことを示す
+    //     static sayHelloWorld(): void {
+    //         console.log("Hello, World!");
+    //         // return
+    //     }
+    // }
+    // // インスタンスの作成
+    // const user1 = new User(1, "Mike", 30);
+    // user1.getUserInfo();
+    // // staticメソッドの呼び出し
+    // User.sayHelloWorld();
+
+
+    // // クラスの継承
+    // class AdminUser extends User {
+    //     role: string;
+
+    //     constructor(userId: number, name: string, age: number, role: string) {
+    //         super(userId, name, age);
+    //         this.role = role;
+    //     }
+
+    //     public getAdminInfo(): string {
+    //         return `${this.getUserInfo()}, Role: ${this.role}`;
+    //     }
+    // }
+    // // インスタンスの作成
+    // const admin1 = new AdminUser(2, "Alice", 28, "admin");
+
+    // 普通の関数定義
+    // const foo = (arg: string):string => {
+    //     return arg;
+    // }
+
+    // ジェネリクス関数（汎用性の高い関数を作りたいときに使用）
+    // 引数や返り値の型を呼び出し時に指定できる関数
+    const foo = <T>(arg: T): T => {
+        return arg;
     }
-    // インスタンスの作成
-    const user1 = new User(1, "Mike", 30);
-    user1.getUserInfo();
-    // staticメソッドの呼び出し
-    User.sayHelloWorld();
-
-
-    // クラスの継承
-    class AdminUser extends User {
-        role: string;
-
-        constructor(userId: number, name: string, age: number, role: string) {
-            super(userId, name, age);
-            this.role = role;
-        }
-
-        public getAdminInfo(): string {
-            return `${this.getUserInfo()}, Role: ${this.role}`;
-        }
-    }
-    // インスタンスの作成
-    const admin1 = new AdminUser(2, "Alice", 28, "admin");
+    // 呼び出し時に型を指定
+    foo<string>("hello");
 
 }
